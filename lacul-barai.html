@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lacul Bărăi Cluj — Pescuit Sportiv | Rezervă-ți locul</title>
+<meta name="description" content="Lacul Bărăi, Cluj — baltă de pescuit sportiv catch & release la 25 km de Cluj-Napoca. Crap, șalău, somn, caras, amur. Rezervă-ți locul rapid pe WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#0c2a26;
+    --deep-2:#123a34;
+    --water:#1d5c54;
+    --water-light:#2f8276;
+    --reed:#4f7a3a;
+    --sun:#e8b84b;
+    --sun-light:#f3d287;
+    --mist:#f4f1e8;
+    --paper:#fbf9f2;
+    --ink:#10221d;
+    --ink-soft:#3c5650;
+    --line:rgba(16,34,29,0.12);
+    --radius:18px;
+    --shadow:0 18px 40px -20px rgba(10,30,25,0.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Bitter',serif;
+    font-weight:600;
+    line-height:1.1;
+    letter-spacing:-0.01em;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+  section{padding:88px 0;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--water-light);
+  }
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--sun);display:inline-block;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(12,42,38,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1160px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Bitter',serif;font-size:20px;font-weight:600;}
+  .logo span{color:var(--sun-light);}
+  nav.links{display:flex;gap:28px;}
+  nav.links a{color:rgba(255,255,255,0.82);font-size:14.5px;font-weight:500;transition:color .2s;}
+  nav.links a:hover{color:var(--sun-light);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:999px;
+    font-weight:700;font-size:14.5px;
+    background:var(--sun);color:var(--deep);
+    box-shadow:0 10px 24px -8px rgba(232,184,75,0.55);
+    transition:transform .2s, box-shadow .2s;
+    border:none;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(232,184,75,0.65);}
+  .btn.outline{background:transparent;border:1.5px solid rgba(255,255,255,0.55);color:#fff;box-shadow:none;}
+  .btn.outline:hover{background:rgba(255,255,255,0.1);}
+  .btn.whatsapp{background:#1ea952;color:#fff;box-shadow:0 10px 24px -8px rgba(30,169,82,0.55);}
+  .nav-cta{display:none;}
+  @media(min-width:860px){.nav-cta{display:inline-flex;}}
+  .burger{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer;}
+  @media(max-width:859px){nav.links{display:none;}.burger{display:block;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:center;
+    background:
+      radial-gradient(ellipse 1200px 700px at 80% 0%, rgba(47,130,118,0.55), transparent 60%),
+      linear-gradient(180deg, #0c2a26 0%, #0e3530 55%, #123a34 100%);
+    overflow:hidden;
+    padding-top:90px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 15% 70%, rgba(232,184,75,0.10), transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(79,122,58,0.25), transparent 45%);
+  }
+  .hero-ripple{
+    position:absolute;right:-120px;top:50%;transform:translateY(-50%);
+    width:640px;height:640px;border-radius:50%;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .hero-ripple::before,.hero-ripple::after{
+    content:"";position:absolute;inset:60px;border-radius:50%;border:1px solid rgba(255,255,255,0.07);
+  }
+  .hero-ripple::after{inset:140px;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;position:relative;z-index:2;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .hero h1{
+    color:#fff;font-size:clamp(38px,5.4vw,62px);margin:18px 0 20px;
+  }
+  .hero h1 em{font-style:italic;color:var(--sun-light);font-weight:600;}
+  .hero p.lead{color:rgba(255,255,255,0.78);font-size:18px;max-width:480px;margin-bottom:32px;}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-badges{display:flex;gap:28px;margin-top:46px;flex-wrap:wrap;}
+  .hero-badges .b{color:#fff;}
+  .hero-badges .b strong{display:block;font-family:'Bitter',serif;font-size:26px;color:var(--sun-light);}
+  .hero-badges .b span{font-size:12.5px;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:.07em;}
+
+  .hero-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:24px;
+    padding:28px;
+    backdrop-filter:blur(6px);
+    position:relative;z-index:2;
+  }
+  .hero-card img{border-radius:16px;width:100%;height:300px;object-fit:cover;}
+  .hero-card .cap{color:rgba(255,255,255,0.7);font-size:13px;margin-top:14px;text-align:center;}
+  .gmap-badge{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);color:#fff;font-size:13px;font-weight:600;transition:background .2s;}
+  .gmap-badge:hover{background:rgba(255,255,255,0.16);}
+
+  /* ---------- INFO STRIP ---------- */
+  .stripe{background:var(--deep-2);padding:20px 0;}
+  .stripe .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+  .stripe .item{display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;}
+  .stripe .item .ic{color:var(--sun-light);font-size:18px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:28px;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:18px;}
+  .about-grid p{color:var(--ink-soft);font-size:16px;margin-bottom:14px;}
+  .pillbox{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;}
+  .pill{
+    background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  }
+  .pill strong{display:block;color:var(--deep);font-size:15px;margin-bottom:2px;}
+  .pill span{font-size:13.5px;color:var(--ink-soft);}
+  .map-frame{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+  .map-frame iframe{width:100%;height:340px;border:0;display:block;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px;}
+  @media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+  .gallery-grid img{width:100%;height:150px;object-fit:cover;border-radius:14px;border:1px solid var(--line);}
+
+  /* ---------- SPOT MAP ---------- */
+  .spotmap-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;margin-top:36px;}
+  @media(max-width:900px){.spotmap-wrap{grid-template-columns:1fr;}}
+  .spotmap-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);}
+  .spotmap-img img{width:100%;display:block;}
+  .spot-picker{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;}
+  .spot-picker h3{font-size:17px;color:var(--deep);margin-bottom:4px;}
+  .spot-picker .sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;}
+  .spot-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
+  @media(max-width:420px){.spot-grid{grid-template-columns:repeat(5,1fr);}}
+  .spot-btn{
+    aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:var(--mist);
+    font-weight:700;font-size:13px;color:var(--deep);cursor:pointer;transition:.15s;
+  }
+  .spot-btn:hover{border-color:var(--water-light);}
+  .spot-btn.sel{background:var(--water);color:#fff;border-color:var(--water);}
+  .spot-btn.booked{background:#e2ded2;color:#a8a097;border-color:#e2ded2;cursor:not-allowed;}
+  .spot-btn:disabled{pointer-events:none;}
+  .spot-picked{margin-top:14px;font-size:13.5px;color:var(--ink-soft);}
+  .spot-picked strong{color:var(--deep);}
+
+  /* ---------- SPECIES ---------- */
+  .section-alt{background:linear-gradient(180deg,#eef3ea,#f4f1e8);}
+  .species-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:36px;}
+  @media(max-width:900px){.species-grid{grid-template-columns:repeat(2,1fr);}}
+  .species-card{
+    background:#fff;border-radius:16px;padding:22px 16px;text-align:center;
+    border:1px solid var(--line);transition:transform .2s, box-shadow .2s;
+  }
+  .species-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .species-card .emoji{font-size:34px;margin-bottom:10px;display:block;}
+  .species-card strong{font-size:15px;display:block;color:var(--deep);}
+  .species-card span{font-size:12.5px;color:var(--ink-soft);}
+
+  /* ---------- RULES ---------- */
+  .rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px;}
+  @media(max-width:860px){.rules-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.rules-grid{grid-template-columns:1fr;}}
+  .rule{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;}
+  .rule .num{
+    width:34px;height:34px;border-radius:50%;background:var(--water);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-bottom:14px;
+  }
+  .rule strong{display:block;margin-bottom:4px;color:var(--deep);font-size:15.5px;}
+  .rule span{font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- PRICING ---------- */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px;}
+  @media(max-width:860px){.price-grid{grid-template-columns:1fr;}}
+  .price-card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 26px;
+    text-align:center;box-shadow:var(--shadow);position:relative;
+  }
+  .price-card.feat{border-color:var(--sun);transform:translateY(-8px);}
+  .price-card .tag{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--sun);color:var(--deep);font-size:12px;font-weight:700;
+    padding:5px 14px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .price-card h3{font-size:18px;color:var(--deep);margin-bottom:6px;}
+  .price-card .amount{font-family:'Bitter',serif;font-size:42px;color:var(--water);margin:10px 0;}
+  .price-card .amount small{font-size:15px;color:var(--ink-soft);font-family:'Work Sans',sans-serif;}
+  .price-card ul{list-style:none;text-align:left;margin:18px 0 22px;}
+  .price-card ul li{font-size:14px;color:var(--ink-soft);padding:7px 0;border-bottom:1px dashed var(--line);}
+  .price-card ul li::before{content:"✓ ";color:var(--water-light);font-weight:700;}
+
+  /* ---------- RESERVATION ---------- */
+  .reserve{
+    background:linear-gradient(160deg,#0c2a26,#123a34 60%,#1d5c54);
+    color:#fff;border-radius:28px;padding:54px;position:relative;overflow:hidden;
+  }
+  .reserve::before{
+    content:"";position:absolute;right:-80px;bottom:-80px;width:340px;height:340px;
+    border-radius:50%;border:1px solid rgba(255,255,255,0.08);
+  }
+  .reserve-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;position:relative;z-index:2;}
+  @media(max-width:900px){.reserve-grid{grid-template-columns:1fr;}.reserve{padding:34px 24px;}}
+  .reserve h2{color:#fff;font-size:clamp(26px,3.4vw,34px);margin-bottom:16px;}
+  .reserve p{color:rgba(255,255,255,0.78);font-size:15.5px;margin-bottom:18px;}
+  .steps{display:flex;flex-direction:column;gap:14px;margin-top:22px;}
+  .steps .s{display:flex;gap:12px;align-items:flex-start;}
+  .steps .s .n{
+    flex:0 0 28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.12);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--sun-light);
+  }
+  .steps .s p{margin:0;color:rgba(255,255,255,0.82);font-size:14.5px;}
+
+  .form-card{background:#fff;border-radius:20px;padding:30px;color:var(--ink);}
+  .form-card h3{font-size:19px;color:var(--deep);margin-bottom:4px;}
+  .form-card .sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:20px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--deep);margin-bottom:6px;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);
+    font-family:'Work Sans',sans-serif;font-size:14.5px;background:var(--mist);color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--water-light);outline-offset:1px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:480px){.field-row{grid-template-columns:1fr;}}
+  .form-card .btn{width:100%;justify-content:center;margin-top:6px;font-size:15.5px;padding:14px;}
+  .form-note{font-size:12px;color:var(--ink-soft);margin-top:12px;text-align:center;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid var(--line);padding:18px 0;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;color:var(--deep);font-size:16px;}
+  .faq-q .plus{font-size:22px;color:var(--water-light);transition:transform .25s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{color:var(--ink-soft);font-size:14.5px;padding-top:10px;max-width:680px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--deep);color:rgba(255,255,255,0.75);padding:50px 0 26px;}
+  .footer-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+  footer .logo{margin-bottom:10px;}
+  footer p{font-size:13.5px;max-width:320px;color:rgba(255,255,255,0.55);}
+  .footer-col h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.55);margin-bottom:12px;}
+  .footer-col a,.footer-col span{display:block;font-size:14px;margin-bottom:8px;color:rgba(255,255,255,0.82);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(255,255,255,0.45);}
+
+  /* ---------- FLOATING WA ---------- */
+  .float-wa{
+    position:fixed;bottom:22px;right:22px;z-index:60;
+    background:#1ea952;color:#fff;border-radius:999px;
+    padding:14px 20px;display:flex;align-items:center;gap:10px;
+    box-shadow:0 14px 30px -10px rgba(30,169,82,0.6);
+    font-weight:700;font-size:14px;
+  }
+  @media(max-width:560px){.float-wa span.txt{display:none;}.float-wa{padding:14px;}}
+
+  .section-head{max-width:620px;margin-bottom:8px;}
+  .section-head h2{font-size:clamp(28px,3.6vw,38px);margin-top:14px;}
+  .section-head p{color:var(--ink-soft);margin-top:12px;font-size:16px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">🎣 Lacul <span>Bărăi</span></div>
+    <nav class="links">
+      <a href="#despre">Despre lac</a>
+      <a href="#harta">Hartă</a>
+      <a href="#specii">Specii</a>
+      <a href="#reguli">Regulament</a>
+      <a href="#tarife">Tarife</a>
+      <a href="#rezervare">Rezervare</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn whatsapp nav-cta" href="#rezervare">📅 Rezervă locul</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-ripple"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--sun-light)">Pescuit sportiv · Bărăi, Cluj</span>
+      <h1>Apă liniștită,<br><em>capturi pe măsură</em> la Lacul Bărăi</h1>
+      <p class="lead">Baltă de pescuit sportiv catch&nbsp;&amp;&nbsp;release la 25&nbsp;km de Cluj-Napoca. Crap, șalău, somn, caras și amur, într-un cadru liniștit, departe de zgomotul orașului.</p>
+      <div class="ctas">
+        <a href="#rezervare" class="btn">📅 Rezervă-ți locul</a>
+        <a href="https://wa.me/40741740800?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20s%C4%83%20rezerv%20un%20loc%20la%20Lacul%20B%C4%83r%C4%83i." class="btn whatsapp" target="_blank" rel="noopener">💬 Scrie pe WhatsApp</a>
+      </div>
+      <div class="hero-badges">
+        <div class="b"><strong>~2 ha</strong><span>luciu de apă</span></div>
+        <div class="b"><strong>06–20</strong><span>program zilnic</span></div>
+        <div class="b"><strong>25 km</strong><span>de Cluj-Napoca</span></div>
+        <div class="b"><strong>5</strong><span>specii de pești</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="assets/balta-barai1.webp" alt="Lacul Bărăi, vedere reală a malului și a apei">
+      <div class="cap">Liniște, apă curată și mal accesibil — la doar 25 km de Cluj-Napoca.</div>
+      <a class="gmap-badge" href="https://share.google/Mg5MagnUP3y3XuUOi" target="_blank" rel="noopener">⭐ Vezi-ne pe Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<div class="stripe">
+  <div class="wrap">
+    <div class="item"><span class="ic">📍</span> Sat Bărăi, com. Căianu, jud. Cluj</div>
+    <div class="item"><span class="ic">🕕</span> Pescuit permis 06:00 – 20:00</div>
+    <div class="item"><span class="ic">🚗</span> Parcare + drum accesibil auto</div>
+    <div class="item"><span class="ic">♻️</span> Catch & release</div>
+  </div>
+</div>
+
+<section id="despre">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">Despre lac</span>
+      <h2>O baltă mică, dar plină de surprize</h2>
+      <p>Lacul Bărăi este o baltă de pescuit sportiv de aproximativ 2 ha, situată în satul Bărăi, comuna Căianu, la circa 25 km de Cluj-Napoca. Adâncimea apei variază de la cca. 3 m în mijlocul lacului până la 5 m în zona barajului.</p>
+      <p>Locul este apreciat pentru atmosfera liniștită, malul accesibil cu locuri de stat la umbră și apa curată, populată constant. Se practică exclusiv pescuitul sportiv în sistem <strong>catch &amp; release</strong>.</p>
+      <div class="pillbox">
+        <div class="pill"><strong>Suprafață</strong><span>~2 ha luciu de apă</span></div>
+        <div class="pill"><strong>Adâncime</strong><span>3–5 m</span></div>
+        <div class="pill"><strong>Facilități</strong><span>Bănci, umbră, parcare, toaletă</span></div>
+        <div class="pill"><strong>Acces</strong><span>Drum accesibil cu maşina</span></div>
+      </div>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://www.google.com/maps?q=46.822792,23.894043&hl=ro&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Galerie foto</span>
+      <h2>Lacul Bărăi, așa cum este în realitate</h2>
+      <p>Poze reale de pe mal, nu fotografii de stoc.</p>
+    </div>
+    <div class="gallery-grid">
+      <img src="assets/balta-barai1.webp" alt="Lacul Bărăi - vedere mal">
+      <img src="assets/balta-barai2.webp" alt="Lacul Bărăi - vedere apă">
+      <img src="assets/balta-barai3.webp" alt="Lacul Bărăi - zonă de pescuit">
+      <img src="assets/balta-barai4.webp" alt="Lacul Bărăi - peisaj lac">
+      <img src="assets/balta-barai5.webp" alt="Lacul Bărăi - mal accesibil">
+    </div>
+  </div>
+</section>
+
+<section id="harta" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Harta locurilor</span>
+      <h2>Alege-ți locul de pe hartă</h2>
+      <p>Lacul are 30 de standuri de pescuit numerotate pe tot malul (lățime 8 m, lungime 35–55 m). Găsește numărul pe hartă, apoi selectează-l în formular: îl trimitem odată cu rezervarea ta.</p>
+    </div>
+    <div class="spotmap-wrap">
+      <div class="spotmap-img">
+        <img src="assets/harta-lacul-barai.png" alt="Harta locurilor de pescuit, Lacul Bărăi — 30 de standuri numerotate">
+      </div>
+      <div class="spot-picker">
+        <h3>Selectează locul (opțional)</h3>
+        <div class="sub">Apasă numărul corespunzător celui de pe hartă.</div>
+        <div class="spot-grid" id="spotGrid"></div>
+        <div class="spot-picked" id="spotPicked">Numerotare orientativă. Disponibilitatea reală, pe zile, se vede în formularul de rezervare.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="specii" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ce poți prinde</span>
+      <h2>Specii populate în lac</h2>
+      <p>Apa este populată constant, cu o varietate bună de specii pentru pescuitul sportiv de mal.</p>
+    </div>
+    <div class="species-grid">
+      <div class="species-card"><span class="emoji">🐟</span><strong>Crap</strong><span>specia de bază</span></div>
+      <div class="species-card"><span class="emoji">🐠</span><strong>Caras</strong><span>reținere limitată</span></div>
+      <div class="species-card"><span class="emoji">🦈</span><strong>Șalău</strong><span>răpitor de luciu</span></div>
+      <div class="species-card"><span class="emoji">🐡</span><strong>Somn</strong><span>exemplare de adâncime</span></div>
+      <div class="species-card"><span class="emoji">🐟</span><strong>Amur / Fitofag</strong><span>capturi consistente</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="reguli">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Regulament</span>
+      <h2>Reguli de pescuit pe lac</h2>
+      <p>Pentru ca lacul să rămână frumos și populat pentru toată lumea, te rugăm să respecți regulamentul de mai jos.</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rule"><div class="num">1</div><strong>Catch & release</strong><span>Tot ce se prinde se eliberează imediat, cu excepția carasului (max. 2 kg/pescar, contracost 10 lei/kg).</span></div>
+      <div class="rule"><div class="num">2</div><strong>Program</strong><span>Pescuitul este permis zilnic între orele 06:00 și 20:00. Pescuitul nocturn nu este permis.</span></div>
+      <div class="rule"><div class="num">3</div><strong>Undițe</strong><span>Maxim 2 undițe sau lansete de pescar, cu câte un cârlig fiecare.</span></div>
+      <div class="rule"><div class="num">4</div><strong>Un loc / pescar</strong><span>Fiecare pescar ocupă un singur loc la mal — fără rezervare de locuri multiple.</span></div>
+      <div class="rule"><div class="num">5</div><strong>Liniște</strong><span>Este interzisă poluarea sonoră (muzică tare, țipete). Persoanele recalcitrante vor fi evacuate.</span></div>
+      <div class="rule"><div class="num">6</div><strong>Curățenie</strong><span>Fără pescuit din barcă sau plantat. Locul se lasă curat la plecare.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="tarife" class="section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Tarife</span>
+      <h2>Cât costă o zi de pescuit</h2>
+      <p>Tarife simple, fără surprize. Rezervarea locului se face rapid, direct pe WhatsApp.</p>
+    </div>
+    <div class="price-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="price-card feat">
+        <span class="tag">Tarif unic</span>
+        <h3>Acces zilnic</h3>
+        <div class="amount">50 <small>lei / zi</small></div>
+        <ul>
+          <li>Acces 06:00 – 20:00, loc la mal</li>
+          <li>2 kg de caras incluse în tarif</li>
+          <li>10 lei pentru fiecare kg suplimentar de caras</li>
+        </ul>
+        <a href="#rezervare" class="btn">Rezervă</a>
+      </div>
+      <div class="price-card">
+        <h3>Grup (3+ pescari)</h3>
+        <div class="amount">La cerere</div>
+        <ul>
+          <li>Locuri grupate la mal</li>
+          <li>Tarif negociat pe WhatsApp</li>
+          <li>Ideal pentru ieșiri cu prietenii</li>
+        </ul>
+        <a href="https://wa.me/40741740800?text=Bun%C4%83%20ziua%2C%20suntem%20un%20grup%20de%20pescari%20%C8%99i%20am%20dori%20o%20rezervare." target="_blank" rel="noopener" class="btn outline" style="background:var(--mist);color:var(--deep);border-color:var(--line)">Scrie pe WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rezervare">
+  <div class="wrap">
+    <div class="reserve">
+      <div class="reserve-grid">
+        <div>
+          <span class="eyebrow" style="color:var(--sun-light)">Rezervare</span>
+          <h2>Rezervă-ți locul în 3 pași</h2>
+          <p>Sistemul de rezervare funcționează direct prin WhatsApp — completezi formularul, mesajul se generează automat, iar proprietarul confirmă disponibilitatea în cel mai scurt timp.</p>
+          <div class="steps">
+            <div class="s"><div class="n">1</div><p>Alegi data: grila de locuri se actualizează automat cu locurile încă libere pentru acea zi.</p></div>
+            <div class="s"><div class="n">2</div><p>Selectezi un loc disponibil, apoi apeși „Trimite rezervarea pe WhatsApp”: mesajul e deja completat, cu tariful inclus.</p></div>
+            <div class="s"><div class="n">3</div><p>Locul se blochează automat pentru acea dată, iar proprietarul confirmă prin răspuns pe WhatsApp.</p></div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3>Formular de rezervare</h3>
+          <div class="sub">Locul se consideră rezervat doar după confirmarea primită pe WhatsApp.</div>
+          <form id="reserveForm">
+            <div class="field">
+              <label for="name">Nume</label>
+              <input type="text" id="name" placeholder="Numele tău" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="date">Data</label>
+                <input type="date" id="date" required>
+              </div>
+              <div class="field">
+                <label for="time">Ora sosirii</label>
+                <input type="time" id="time" min="06:00" max="20:00" value="07:00" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="people">Nr. pescari</label>
+                <select id="people">
+                  <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="phone">Telefon (al tău)</label>
+                <input type="tel" id="phone" placeholder="07xx xxx xxx">
+              </div>
+            </div>
+            <div class="field">
+              <label>Loc disponibil pentru data aleasă</label>
+              <div class="spot-grid" id="resSpotGrid"></div>
+              <div class="spot-picked" id="resSpotStatus">Alege mai întâi o dată.</div>
+            </div>
+            <div class="field">
+              <label for="notes">Observații (opțional)</label>
+              <textarea id="notes" rows="2" placeholder="ex: dorim loc la umbră, lângă baraj..."></textarea>
+            </div>
+            <button type="submit" class="btn whatsapp">💬 Trimite rezervarea pe WhatsApp</button>
+          </form>
+          <div class="form-note">Vei fi redirecționat în WhatsApp cu mesajul deja completat. Confirmarea finală vine de la proprietar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section-alt">
+  <div class="wrap" style="max-width:760px;">
+    <div class="section-head">
+      <span class="eyebrow">Întrebări frecvente</span>
+      <h2>Tot ce trebuie să mai știi</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Trebuie permis de pescuit sportiv? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Nu este nevoie de permis AJVPS — lacul este baltă privată cu taxă de acces zilnică.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Pot reține pești? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Se practică „catch & release” — toți peștii prinși se eliberează, cu excepția carasului, care poate fi reținut în limită de max. 2 kg/pescar, contracost 10 lei/kg.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Se poate pescui noaptea? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Nu. Programul de pescuit este 06:00–20:00, pescuitul nocturn nu este permis.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Cum confirm rezervarea? <span class="plus">+</span></div>
+      <div class="faq-a"><p>După ce trimiți formularul pe WhatsApp, proprietarul verifică disponibilitatea locului și îți confirmă printr-un mesaj de răspuns. Rezervarea este validă doar după confirmare.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Există parcare? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Da, drumul este accesibil cu maşina și există loc de parcare la mal.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="logo">🎣 Lacul <span>Bărăi</span></div>
+      <p>Baltă de pescuit sportiv în satul Bărăi, comuna Căianu, județul Cluj. Liniște, apă curată și capturi de neuitat.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="https://wa.me/40741740800" target="_blank" rel="noopener">💬 0741 740 800 (WhatsApp)</a>
+      <a href="tel:+40741328666">📞 0741 328 666</a>
+      <span>📍 Sat Bărăi, com. Căianu, jud. Cluj</span>
+    </div>
+    <div class="footer-col">
+      <h4>Program</h4>
+      <span>Luni – Duminică</span>
+      <span>06:00 – 20:00</span>
+    </div>
+    <div class="footer-col">
+      <h4>Navigare</h4>
+      <a href="#despre">Despre lac</a>
+      <a href="#tarife">Tarife</a>
+      <a href="#rezervare">Rezervare</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© Lacul Bărăi — toate drepturile rezervate.</span>
+    <span>Pescuit sportiv catch & release</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/40741740800?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20informa%C8%9Bii%20despre%20pescuit%20la%20Lacul%20B%C4%83r%C4%83i." class="float-wa" target="_blank" rel="noopener">
+  💬 <span class="txt">Scrie-ne pe WhatsApp</span>
+</a>
+
+<script>
+  // Spot picker (map -> reservation)
+  let selectedSpot = null;
+  const spotGrid = document.getElementById('spotGrid');
+  const spotPicked = document.getElementById('spotPicked');
+  for (let i = 1; i <= 30; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'spot-btn';
+    b.textContent = i;
+    b.addEventListener('click', () => {
+      if (selectedSpot === i) {
+        selectedSpot = null;
+        b.classList.remove('sel');
+        spotPicked.innerHTML = 'Numerotare orientativă. Disponibilitatea reală, pe zile, se vede în formularul de rezervare.';
+      } else {
+        document.querySelectorAll('.spot-btn.sel').forEach(s => s.classList.remove('sel'));
+        selectedSpot = i;
+        b.classList.add('sel');
+        spotPicked.innerHTML = `Loc selectat: <strong>#${i}</strong>`;
+      }
+    });
+    spotGrid.appendChild(b);
+  }
+
+  // Booking store (localStorage) — { "YYYY-MM-DD": [spotNumber, ...] }
+  const BOOKINGS_KEY = 'baraiBookings';
+  function getBookings(){
+    try { return JSON.parse(localStorage.getItem(BOOKINGS_KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  function getBookedSpots(date){
+    return getBookings()[date] || [];
+  }
+  function addBooking(date, spot){
+    const all = getBookings();
+    if (!all[date]) all[date] = [];
+    if (!all[date].includes(spot)) all[date].push(spot);
+    localStorage.setItem(BOOKINGS_KEY, JSON.stringify(all));
+  }
+
+  // Reservation form: date-aware spot grid
+  let selectedResSpot = null;
+  const resSpotGrid = document.getElementById('resSpotGrid');
+  const resSpotStatus = document.getElementById('resSpotStatus');
+  const dateInput = document.getElementById('date');
+
+  function renderResSpotGrid(){
+    resSpotGrid.innerHTML = '';
+    selectedResSpot = null;
+    const date = dateInput.value;
+    if (!date){
+      resSpotStatus.textContent = 'Alege mai întâi o dată.';
+      return;
+    }
+    const booked = getBookedSpots(date);
+    resSpotStatus.textContent = `Niciun loc selectat. ${30 - booked.length} din 30 locuri libere pe ${new Date(date+'T00:00:00').toLocaleDateString('ro-RO')}.`;
+    for (let i = 1; i <= 30; i++){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'spot-btn';
+      b.textContent = i;
+      if (booked.includes(i)){
+        b.classList.add('booked');
+        b.disabled = true;
+      } else {
+        b.addEventListener('click', () => {
+          if (selectedResSpot === i){
+            selectedResSpot = null;
+            b.classList.remove('sel');
+            resSpotStatus.textContent = `Niciun loc selectat. ${30 - booked.length} din 30 locuri libere pe ${new Date(date+'T00:00:00').toLocaleDateString('ro-RO')}.`;
+          } else {
+            resSpotGrid.querySelectorAll('.spot-btn.sel').forEach(s => s.classList.remove('sel'));
+            selectedResSpot = i;
+            b.classList.add('sel');
+            resSpotStatus.innerHTML = `Loc selectat: <strong>#${i}</strong>`;
+          }
+        });
+      }
+      resSpotGrid.appendChild(b);
+    }
+  }
+  dateInput.addEventListener('change', renderResSpotGrid);
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+  renderResSpotGrid();
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Reservation -> WhatsApp prefilled message
+  const OWNER_PHONE = '40741740800';
+  const form = document.getElementById('reserveForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const people = document.getElementById('people').value;
+    const phone = document.getElementById('phone').value.trim();
+    const notes = document.getElementById('notes').value.trim();
+
+    if (!date){
+      alert('Alege o dată pentru rezervare.');
+      return;
+    }
+    if (!selectedResSpot){
+      alert('Alege un loc disponibil din grila de mai sus, înainte de a trimite rezervarea.');
+      return;
+    }
+
+    const dateFormatted = new Date(date + 'T00:00:00').toLocaleDateString('ro-RO', {day:'2-digit', month:'2-digit', year:'numeric'});
+
+    let msg = `Bună ziua! Aș dori să rezerv un loc la Lacul Bărăi.\n\n`;
+    msg += `👤 Nume: ${name}\n`;
+    msg += `📅 Data: ${dateFormatted}\n`;
+    msg += `🕐 Ora sosirii: ${time}\n`;
+    msg += `🎣 Nr. pescari: ${people}\n`;
+    msg += `📍 Loc rezervat: #${selectedResSpot}\n`;
+    if (phone) msg += `📞 Telefon: ${phone}\n`;
+    msg += `💰 Tarif: 50 lei/zi (include 2 kg caras, 10 lei/kg suplimentar)\n`;
+    if (notes) msg += `📝 Observații: ${notes}\n`;
+    msg += `\nAșteptăm confirmarea dvs. Mulțumim!`;
+
+    addBooking(date, selectedResSpot);
+    renderResSpotGrid();
+
+    const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+
+</body>
+</html>
