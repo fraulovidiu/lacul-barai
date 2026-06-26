@@ -261,6 +261,27 @@
   .form-card .btn{width:100%;justify-content:center;margin-top:6px;font-size:15.5px;padding:14px;}
   .form-note{font-size:12px;color:var(--ink-soft);margin-top:12px;text-align:center;}
 
+  /* ---------- RESERVATION WIZARD ---------- */
+  .wizard-head{display:flex;justify-content:center;margin-bottom:22px;}
+  .wizard-dots{display:flex;align-items:center;gap:8px;}
+  .wdot{
+    width:30px;height:30px;border-radius:50%;background:var(--mist);border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink-soft);
+    transition:background .2s, border-color .2s, color .2s;
+  }
+  .wdot.active{background:var(--water);border-color:var(--water);color:#fff;}
+  .wdot.done{background:var(--sun);border-color:var(--sun);color:var(--deep);}
+  .wline{width:26px;height:2px;background:var(--line);}
+  .wline.done{background:var(--sun);}
+  .wizard-step.hidden{display:none;}
+  .wizard-actions{display:flex;gap:10px;margin-top:6px;}
+  .wizard-actions .btn{flex:1;justify-content:center;}
+  #toStep2Btn{width:100%;justify-content:center;margin-top:6px;}
+  #toStep2Btn:disabled{opacity:.5;cursor:not-allowed;}
+  .thanks-icon{font-size:42px;text-align:center;margin-bottom:6px;}
+  #step3 h3,#step3 .sub{text-align:center;}
+  #newReservationBtn{width:100%;justify-content:center;background:var(--mist);color:var(--deep);border:1px solid var(--line);box-shadow:none;margin-top:18px;}
+
   /* ---------- FAQ ---------- */
   .faq-item{border-bottom:1px solid var(--line);padding:18px 0;}
   .faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;color:var(--deep);font-size:16px;}
@@ -479,55 +500,95 @@
         <div>
           <span class="eyebrow" style="color:var(--sun-light)">Rezervare</span>
           <h2>Rezervă-ți locul în 3 pași</h2>
-          <p>Sistemul de rezervare funcționează direct prin WhatsApp — completezi formularul, mesajul se generează automat, iar proprietarul confirmă disponibilitatea în cel mai scurt timp.</p>
+          <p>Sistemul de rezervare e conectat direct la panoul proprietarului. Alegi un loc liber, completezi datele tale, iar rezervarea ajunge instant în administrare.</p>
           <div class="steps">
-            <div class="s"><div class="n">1</div><p>Alegi data: grila de locuri se actualizează automat cu locurile încă libere pentru acea zi.</p></div>
-            <div class="s"><div class="n">2</div><p>Selectezi un loc disponibil, apoi apeși „Trimite rezervarea pe WhatsApp”: mesajul e deja completat, cu tariful inclus.</p></div>
-            <div class="s"><div class="n">3</div><p>Locul se blochează automat pentru acea dată, iar proprietarul confirmă prin răspuns pe WhatsApp.</p></div>
+            <div class="s"><div class="n">1</div><p>Alegi data și apeși pe un loc liber direct din grilă: disponibilitatea se vede în timp real.</p></div>
+            <div class="s"><div class="n">2</div><p>Completezi datele tale: nume, telefon, email și câți pescari și vizitatori veniți.</p></div>
+            <div class="s"><div class="n">3</div><p>Primești confirmarea pe ecran și pe email, iar proprietarul validează locul din panoul de administrare.</p></div>
           </div>
         </div>
         <div class="form-card">
-          <h3>Formular de rezervare</h3>
-          <div class="sub">Locul se consideră rezervat doar după confirmarea primită pe WhatsApp.</div>
-          <form id="reserveForm">
+          <div class="wizard-head">
+            <div class="wizard-dots" id="wizardDots">
+              <div class="wdot active" data-wdot="1"><span>1</span></div>
+              <div class="wline" data-wline="1"></div>
+              <div class="wdot" data-wdot="2"><span>2</span></div>
+              <div class="wline" data-wline="2"></div>
+              <div class="wdot" data-wdot="3"><span>3</span></div>
+            </div>
+          </div>
+
+          <div class="wizard-step" id="step1">
+            <h3>1. Alege locul</h3>
+            <div class="sub">Selectează data, apoi un loc liber de pe grilă.</div>
             <div class="field">
-              <label for="name">Nume</label>
-              <input type="text" id="name" placeholder="Numele tău" required>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="date">Data</label>
-                <input type="date" id="date" required>
-              </div>
-              <div class="field">
-                <label for="time">Ora sosirii</label>
-                <input type="time" id="time" min="06:00" max="20:00" value="07:00" required>
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="people">Nr. pescari</label>
-                <select id="people">
-                  <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="phone">Telefon (al tău)</label>
-                <input type="tel" id="phone" placeholder="07xx xxx xxx">
-              </div>
+              <label for="date">Data</label>
+              <input type="date" id="date" required>
             </div>
             <div class="field">
               <label>Loc disponibil pentru data aleasă</label>
               <div class="spot-grid" id="resSpotGrid"></div>
               <div class="spot-picked" id="resSpotStatus">Alege mai întâi o dată.</div>
             </div>
-            <div class="field">
-              <label for="notes">Observații (opțional)</label>
-              <textarea id="notes" rows="2" placeholder="ex: dorim loc la umbră, lângă baraj..."></textarea>
-            </div>
-            <button type="submit" class="btn whatsapp">💬 Trimite rezervarea pe WhatsApp</button>
-          </form>
-          <div class="form-note">Vei fi redirecționat în WhatsApp cu mesajul deja completat. Confirmarea finală vine de la proprietar.</div>
+            <button type="button" class="btn whatsapp" id="toStep2Btn" disabled>Continuă →</button>
+          </div>
+
+          <div class="wizard-step hidden" id="step2">
+            <h3>2. Datele tale</h3>
+            <div class="sub">Loc <strong id="step2SpotLabel"></strong>, data <strong id="step2DateLabel"></strong>.</div>
+            <form id="reserveForm">
+              <div class="field">
+                <label for="name">Nume</label>
+                <input type="text" id="name" placeholder="Numele tău" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input type="tel" id="phone" placeholder="07xx xxx xxx" required>
+                </div>
+                <div class="field">
+                  <label for="email">Email (pentru confirmare)</label>
+                  <input type="email" id="email" placeholder="adresa@email.com" required>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fishermen">Nr. pescari</label>
+                  <select id="fishermen">
+                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="visitors">Nr. vizitatori (fără undiță)</label>
+                  <select id="visitors">
+                    <option>0</option><option>1</option><option>2</option><option>3</option><option>4+</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="time">Ora sosirii</label>
+                <input type="time" id="time" min="06:00" max="20:00" value="07:00" required>
+              </div>
+              <div class="field">
+                <label for="notes">Observații (opțional)</label>
+                <textarea id="notes" rows="2" placeholder="ex: dorim loc la umbră, lângă baraj..."></textarea>
+              </div>
+              <div class="wizard-actions">
+                <button type="button" class="btn outline" id="backTo1Btn" style="background:var(--mist);color:var(--deep);border-color:var(--line)">← Înapoi</button>
+                <button type="submit" class="btn whatsapp" id="reserveSubmitBtn">Trimite rezervarea</button>
+              </div>
+              <div class="spot-picked" id="reserveFormMsg" style="margin-top:10px;"></div>
+            </form>
+            <div class="form-note">Locul se consideră rezervat doar după confirmarea primită pe email.</div>
+          </div>
+
+          <div class="wizard-step hidden" id="step3">
+            <div class="thanks-icon">🎣</div>
+            <h3>3. Mulțumim, rezervarea a fost trimisă!</h3>
+            <p class="sub" id="thanksSummary"></p>
+            <div class="form-note">Vei primi un email de confirmare imediat. Proprietarul confirmă disponibilitatea finală pe email.</div>
+            <button type="button" class="btn" id="newReservationBtn">Fă o nouă rezervare</button>
+          </div>
         </div>
       </div>
     </div>
@@ -598,8 +659,8 @@
 </a>
 
 <script>
-  // Spot picker (map -> reservation)
-  let selectedSpot = null;
+  // Spot picker (harta locurilor) -> jumps to reservation form and preselects the spot
+  let pendingMapSpot = null;
   const spotGrid = document.getElementById('spotGrid');
   const spotPicked = document.getElementById('spotPicked');
   for (let i = 1; i <= 30; i++) {
@@ -608,57 +669,93 @@
     b.className = 'spot-btn';
     b.textContent = i;
     b.addEventListener('click', () => {
-      if (selectedSpot === i) {
-        selectedSpot = null;
-        b.classList.remove('sel');
-        spotPicked.innerHTML = 'Numerotare orientativă. Disponibilitatea reală, pe zile, se vede în formularul de rezervare.';
+      document.querySelectorAll('#spotGrid .spot-btn.sel').forEach(s => s.classList.remove('sel'));
+      b.classList.add('sel');
+      pendingMapSpot = i;
+      spotPicked.innerHTML = `Loc selectat: <strong>#${i}</strong>, îl preluăm în formularul de rezervare.`;
+      goToStep(1);
+      document.getElementById('rezervare').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const dateInput = document.getElementById('date');
+      if (dateInput.value) {
+        applyPendingMapSpot();
       } else {
-        document.querySelectorAll('.spot-btn.sel').forEach(s => s.classList.remove('sel'));
-        selectedSpot = i;
-        b.classList.add('sel');
-        spotPicked.innerHTML = `Loc selectat: <strong>#${i}</strong>`;
+        document.getElementById('resSpotStatus').textContent = `Loc #${i} selectat de pe hartă. Alege o dată pentru a verifica disponibilitatea.`;
+        dateInput.focus();
       }
     });
     spotGrid.appendChild(b);
   }
 
-  // Booking store (localStorage) — { "YYYY-MM-DD": [spotNumber, ...] }
-  const BOOKINGS_KEY = 'baraiBookings';
-  function getBookings(){
-    try { return JSON.parse(localStorage.getItem(BOOKINGS_KEY)) || {}; }
-    catch(e){ return {}; }
-  }
-  function getBookedSpots(date){
-    return getBookings()[date] || [];
-  }
-  function addBooking(date, spot){
-    const all = getBookings();
-    if (!all[date]) all[date] = [];
-    if (!all[date].includes(spot)) all[date].push(spot);
-    localStorage.setItem(BOOKINGS_KEY, JSON.stringify(all));
+  // Wizard navigation: step1 (pick spot) -> step2 (details) -> step3 (thank you)
+  const wizardSteps = {
+    1: document.getElementById('step1'),
+    2: document.getElementById('step2'),
+    3: document.getElementById('step3'),
+  };
+  function goToStep(n){
+    Object.entries(wizardSteps).forEach(([k, el]) => {
+      el.classList.toggle('hidden', Number(k) !== n);
+    });
+    document.querySelectorAll('.wdot').forEach(dot => {
+      const k = Number(dot.dataset.wdot);
+      dot.classList.remove('active', 'done');
+      if (k < n) dot.classList.add('done');
+      else if (k === n) dot.classList.add('active');
+    });
+    document.querySelectorAll('.wline').forEach(line => {
+      const k = Number(line.dataset.wline);
+      line.classList.toggle('done', k < n);
+    });
   }
 
-  // Reservation form: date-aware spot grid
+  // Reservation form: date-aware spot grid, backed by the booking API
   let selectedResSpot = null;
   const resSpotGrid = document.getElementById('resSpotGrid');
   const resSpotStatus = document.getElementById('resSpotStatus');
   const dateInput = document.getElementById('date');
+  const toStep2Btn = document.getElementById('toStep2Btn');
 
-  function renderResSpotGrid(){
+  function applyPendingMapSpot(){
+    if (!pendingMapSpot) return;
+    const btn = resSpotGrid.querySelector(`.spot-btn[data-spot="${pendingMapSpot}"]`);
+    if (btn && !btn.disabled) {
+      btn.click();
+    }
+    pendingMapSpot = null;
+  }
+
+  async function fetchBookedSpots(date){
+    const res = await fetch(`/api/availability?date=${encodeURIComponent(date)}`);
+    if (!res.ok) throw new Error('availability fetch failed');
+    const data = await res.json();
+    return data.booked || [];
+  }
+
+  async function renderResSpotGrid(){
     resSpotGrid.innerHTML = '';
     selectedResSpot = null;
+    toStep2Btn.disabled = true;
     const date = dateInput.value;
     if (!date){
       resSpotStatus.textContent = 'Alege mai întâi o dată.';
       return;
     }
-    const booked = getBookedSpots(date);
-    resSpotStatus.textContent = `Niciun loc selectat. ${30 - booked.length} din 30 locuri libere pe ${new Date(date+'T00:00:00').toLocaleDateString('ro-RO')}.`;
+    resSpotStatus.textContent = 'Se verifică disponibilitatea...';
+    let booked = [];
+    try {
+      booked = await fetchBookedSpots(date);
+    } catch (e) {
+      resSpotStatus.textContent = 'Nu am putut verifica disponibilitatea. Reîncearcă.';
+      return;
+    }
+    const dateLabel = new Date(date + 'T00:00:00').toLocaleDateString('ro-RO');
+    resSpotStatus.textContent = `Niciun loc selectat. ${30 - booked.length} din 30 locuri libere pe ${dateLabel}.`;
     for (let i = 1; i <= 30; i++){
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'spot-btn';
       b.textContent = i;
+      b.dataset.spot = i;
       if (booked.includes(i)){
         b.classList.add('booked');
         b.disabled = true;
@@ -667,22 +764,33 @@
           if (selectedResSpot === i){
             selectedResSpot = null;
             b.classList.remove('sel');
-            resSpotStatus.textContent = `Niciun loc selectat. ${30 - booked.length} din 30 locuri libere pe ${new Date(date+'T00:00:00').toLocaleDateString('ro-RO')}.`;
+            resSpotStatus.textContent = `Niciun loc selectat. ${30 - booked.length} din 30 locuri libere pe ${dateLabel}.`;
           } else {
             resSpotGrid.querySelectorAll('.spot-btn.sel').forEach(s => s.classList.remove('sel'));
             selectedResSpot = i;
             b.classList.add('sel');
             resSpotStatus.innerHTML = `Loc selectat: <strong>#${i}</strong>`;
           }
+          toStep2Btn.disabled = !selectedResSpot;
         });
       }
       resSpotGrid.appendChild(b);
     }
+    applyPendingMapSpot();
   }
   dateInput.addEventListener('change', renderResSpotGrid);
   const today = new Date().toISOString().split('T')[0];
   dateInput.min = today;
   renderResSpotGrid();
+
+  toStep2Btn.addEventListener('click', () => {
+    if (!selectedResSpot) return;
+    document.getElementById('step2SpotLabel').textContent = `#${selectedResSpot}`;
+    document.getElementById('step2DateLabel').textContent = new Date(dateInput.value + 'T00:00:00').toLocaleDateString('ro-RO');
+    goToStep(2);
+  });
+
+  document.getElementById('backTo1Btn').addEventListener('click', () => goToStep(1));
 
   // FAQ accordion
   document.querySelectorAll('.faq-item').forEach(item => {
@@ -701,45 +809,71 @@
     });
   });
 
-  // Reservation -> WhatsApp prefilled message
-  const OWNER_PHONE = '40741740800';
+  // Reservation -> backend API (creates booking + sends confirmation emails)
   const form = document.getElementById('reserveForm');
-  form.addEventListener('submit', function(e){
+  const reserveFormMsg = document.getElementById('reserveFormMsg');
+  const reserveSubmitBtn = document.getElementById('reserveSubmitBtn');
+  const thanksSummary = document.getElementById('thanksSummary');
+  const newReservationBtn = document.getElementById('newReservationBtn');
+
+  form.addEventListener('submit', async function(e){
     e.preventDefault();
     const name = document.getElementById('name').value.trim();
-    const date = document.getElementById('date').value;
+    const email = document.getElementById('email').value.trim();
+    const date = dateInput.value;
     const time = document.getElementById('time').value;
-    const people = document.getElementById('people').value;
+    const fishermen = document.getElementById('fishermen').value;
+    const visitors = document.getElementById('visitors').value;
     const phone = document.getElementById('phone').value.trim();
     const notes = document.getElementById('notes').value.trim();
 
-    if (!date){
-      alert('Alege o dată pentru rezervare.');
+    reserveFormMsg.textContent = '';
+
+    if (!date || !selectedResSpot){
+      reserveFormMsg.style.color = '#a3382f';
+      reserveFormMsg.textContent = 'Alege din nou data și locul.';
+      goToStep(1);
       return;
     }
-    if (!selectedResSpot){
-      alert('Alege un loc disponibil din grila de mai sus, înainte de a trimite rezervarea.');
-      return;
+
+    reserveSubmitBtn.disabled = true;
+    reserveSubmitBtn.textContent = 'Se trimite...';
+
+    try {
+      const res = await fetch('/api/reserve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, date, time, fishermen, visitors, spot: selectedResSpot, notes }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        reserveFormMsg.style.color = '#a3382f';
+        reserveFormMsg.textContent = data.error || 'A apărut o eroare. Încearcă din nou.';
+        if (res.status === 409) {
+          goToStep(1);
+          renderResSpotGrid();
+        }
+        return;
+      }
+      const dateLabel = new Date(date + 'T00:00:00').toLocaleDateString('ro-RO');
+      const visitorsLine = visitors !== '0' ? ` și ${visitors} vizitatori` : '';
+      thanksSummary.innerHTML = `Loc <strong>#${selectedResSpot}</strong>, ${dateLabel}, ora ${time}. ${fishermen} pescari${visitorsLine}. Confirmarea ajunge pe <strong>${email}</strong>.`;
+      goToStep(3);
+      form.reset();
+      selectedResSpot = null;
+    } catch (err) {
+      reserveFormMsg.style.color = '#a3382f';
+      reserveFormMsg.textContent = 'Nu am putut trimite rezervarea. Verifică conexiunea și încearcă din nou.';
+    } finally {
+      reserveSubmitBtn.disabled = false;
+      reserveSubmitBtn.textContent = 'Trimite rezervarea';
     }
+  });
 
-    const dateFormatted = new Date(date + 'T00:00:00').toLocaleDateString('ro-RO', {day:'2-digit', month:'2-digit', year:'numeric'});
-
-    let msg = `Bună ziua! Aș dori să rezerv un loc la Lacul Bărăi.\n\n`;
-    msg += `👤 Nume: ${name}\n`;
-    msg += `📅 Data: ${dateFormatted}\n`;
-    msg += `🕐 Ora sosirii: ${time}\n`;
-    msg += `🎣 Nr. pescari: ${people}\n`;
-    msg += `📍 Loc rezervat: #${selectedResSpot}\n`;
-    if (phone) msg += `📞 Telefon: ${phone}\n`;
-    msg += `💰 Tarif: 50 lei/zi (include 2 kg caras, 10 lei/kg suplimentar)\n`;
-    if (notes) msg += `📝 Observații: ${notes}\n`;
-    msg += `\nAșteptăm confirmarea dvs. Mulțumim!`;
-
-    addBooking(date, selectedResSpot);
+  newReservationBtn.addEventListener('click', () => {
+    dateInput.value = '';
     renderResSpotGrid();
-
-    const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
-    window.open(url, '_blank', 'noopener');
+    goToStep(1);
   });
 </script>
 

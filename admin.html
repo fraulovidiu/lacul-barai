@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrare rezervări — Lacul Bărăi</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --deep:#0c2a26;--water:#1d5c54;--water-light:#2f8276;--sun:#e8b84b;
+    --mist:#f4f1e8;--paper:#fbf9f2;--ink:#10221d;--ink-soft:#3c5650;--line:rgba(16,34,29,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Work Sans',Arial,sans-serif;background:var(--paper);color:var(--ink);padding:24px;}
+  .wrap{max-width:1100px;margin:0 auto;}
+  h1{font-size:22px;color:var(--deep);margin-bottom:18px;}
+  .login{max-width:360px;margin:80px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;}
+  .login input{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);margin-bottom:12px;font-size:14.5px;background:var(--mist);}
+  button{padding:10px 16px;border-radius:8px;border:none;background:var(--water);color:#fff;font-weight:700;cursor:pointer;font-size:14px;}
+  button:hover{background:var(--water-light);}
+  button.cancel{background:#b3473f;}
+  button.cancel:hover{background:#c4554c;}
+  .err{color:#b3473f;font-size:13.5px;margin-top:6px;}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:13.5px;}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;}
+  th{background:var(--deep);color:#fff;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;}
+  tr:hover td{background:var(--mist);}
+  .status{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;display:inline-block;}
+  .status.pending{background:#fbe9c6;color:#8a6a1c;}
+  .status.confirmed{background:#d8efe2;color:#1f7a4d;}
+  .status.cancelled{background:#f1d6d3;color:#a3382f;}
+  .actions{display:flex;gap:6px;}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap;}
+  .refresh{background:var(--mist);color:var(--deep);border:1px solid var(--line);}
+  .refresh:hover{background:#e7e3d4;}
+  .hidden{display:none;}
+  .meta{color:var(--ink-soft);font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="login" id="loginBox">
+  <h1>Administrare — Lacul Bărăi</h1>
+  <input type="password" id="pwd" placeholder="Parolă administrator">
+  <button onclick="login()">Intră</button>
+  <div class="err hidden" id="loginErr">Parolă incorectă.</div>
+</div>
+
+<div class="wrap hidden" id="dashboard">
+  <div class="toolbar">
+    <h1>Rezervări — Lacul Bărăi</h1>
+    <div>
+      <span class="meta" id="count"></span>
+      <button class="refresh" onclick="loadBookings()">↻ Reîmprospătează</button>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Data</th><th>Ora</th><th>Loc</th><th>Nume</th><th>Email</th><th>Telefon</th><th>Pescari</th><th>Vizitatori</th><th>Observații</th><th>Status</th><th>Acțiuni</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<script>
+  let PWD = sessionStorage.getItem('baraiAdminPwd') || '';
+
+  function login(){
+    PWD = document.getElementById('pwd').value;
+    loadBookings();
+  }
+
+  async function loadBookings(){
+    try{
+      const res = await fetch('/api/admin', { headers: { 'x-admin-password': PWD } });
+      if (res.status === 401){
+        document.getElementById('loginErr').classList.remove('hidden');
+        document.getElementById('loginBox').classList.remove('hidden');
+        document.getElementById('dashboard').classList.add('hidden');
+        sessionStorage.removeItem('baraiAdminPwd');
+        return;
+      }
+      const data = await res.json();
+      sessionStorage.setItem('baraiAdminPwd', PWD);
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      renderRows(data.bookings || []);
+    } catch(e){
+      alert('Eroare la încărcarea rezervărilor.');
+    }
+  }
+
+  function fmtDate(d){
+    return new Date(d).toLocaleDateString('ro-RO', {day:'2-digit', month:'2-digit', year:'numeric'});
+  }
+
+  function renderRows(bookings){
+    const tbody = document.getElementById('rows');
+    tbody.innerHTML = '';
+    document.getElementById('count').textContent = bookings.length + ' rezervări';
+    bookings.forEach(b => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${fmtDate(b.date)}</td>
+        <td>${b.time}</td>
+        <td>#${b.spot}</td>
+        <td>${b.name}</td>
+        <td>${b.email}</td>
+        <td>${b.phone || '-'}</td>
+        <td>${b.fishermen != null ? b.fishermen : '-'}</td>
+        <td>${b.visitors != null ? b.visitors : '-'}</td>
+        <td>${b.notes || '-'}</td>
+        <td><span class="status ${b.status}">${b.status}</span></td>
+        <td class="actions"></td>
+      `;
+      const actions = tr.querySelector('.actions');
+      if (b.status === 'pending'){
+        const confirmBtn = document.createElement('button');
+        confirmBtn.textContent = 'Confirmă';
+        confirmBtn.onclick = () => act(b.id, 'confirm');
+        const cancelBtn = document.createElement('button');
+        cancelBtn.textContent = 'Anulează';
+        cancelBtn.className = 'cancel';
+        cancelBtn.onclick = () => act(b.id, 'cancel');
+        actions.appendChild(confirmBtn);
+        actions.appendChild(cancelBtn);
+      } else if (b.status === 'confirmed'){
+        const cancelBtn = document.createElement('button');
+        cancelBtn.textContent = 'Anulează';
+        cancelBtn.className = 'cancel';
+        cancelBtn.onclick = () => act(b.id, 'cancel');
+        actions.appendChild(cancelBtn);
+      }
+      tbody.appendChild(tr);
+    });
+  }
+
+  async function act(id, action){
+    try{
+      const res = await fetch('/api/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-password': PWD },
+        body: JSON.stringify({ id, action })
+      });
+      const data = await res.json();
+      if (!res.ok){
+        alert(data.error || 'Eroare.');
+        return;
+      }
+      loadBookings();
+    } catch(e){
+      alert('Eroare la procesarea acțiunii.');
+    }
+  }
+
+  if (PWD) loadBookings();
+</script>
+
+</body>
+</html>
